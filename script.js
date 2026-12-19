@@ -4,7 +4,7 @@ const inStock = document.getElementById('inStock');
 const showName = document.getElementById('showName');
 const listNames = document.getElementById('listNames');
 const codeInput = document.getElementById('codeInput');
-const findBtn = document.getElementById('findBtn');
+const findButton = document.getElementById('findButton');
 const searchResult = document.getElementById('searchResult');
 
 const items = [
@@ -62,7 +62,7 @@ inStock.addEventListener('change', render);
 
 showName.addEventListener('click', renderNames);
 
-findBtn.addEventListener('click', () => {
+findButton.addEventListener('click', () => {
     const query = codeInput.value.trim().toLowerCase();
     const found = items.find((el) => el.code.toLowerCase() === query);
 
