@@ -1,40 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-    <title>Document</title>
+    <title>Каталог оборудования</title>
 </head>
 
 <body>
-    <div>
-        <h1>Каталог оборудования</h1>
-        <div id="allContent">
-            <div class="category" id="choiceCategory">
-                <label for="category">Категория</label>
-                <select name="" id="category">
-                    <option value="">Все категории</option>
-                    <option value="Комплектующие">Комплектующие</option>
-                    <option value="Перифирия">Перифирия</option>
-                </select>
-                <label for="inStock">Только в наличии:</label>
-                <input type="checkbox" name="" id="inStock">
-            </div>
-            <ul id="listCatalog"></ul>
-            <button id="showName">Показать названия</button>
-            <p id="listNames"></p>
-            <div class="search" id="search"> 
-                <h2>Поиск по инвентарному коду</h2>
-                <label for="">Код</label>
-                <input type="text" name="" id="">
-                <button>Найти</button>
-            </div>
-        </div>
-    </div>
+    <h1>Каталог оборудования</h1>
+
+    <label>
+        Категория
+        <select id="category">
+            <option value="">Все категории</option>
+            <option value="Комплектующие">Комплектующие</option>
+            <option value="Периферия">Периферия</option>
+        </select>
+    </label>
+
+    <label>
+        <input type="checkbox" id="inStock">
+        Только в наличии
+    </label>
+    <ul id="listCatalog"></ul>
+    <button id="showName">Показать названия</button>
+    <p id="listNames"></p>
+
+    <h2>Поиск по инвентарному коду</h2>
+    <label>
+        Код
+        <input type="text" id="codeInput">
+    </label>
+    <button id="findBtn">Найти</button>
+    <p id="searchResult"></p>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
