@@ -1,19 +1,20 @@
 const listCatalog = document.getElementById('listCatalog') 
 const category = document.getElementById('category')
 const inStock = document.getElementById('inStock')
+const showName = document.getElementById('showName')
 
 const items = [
-    {name: 'Процессор', code: 'I-15', category: 'Комплектующие', available: 'В наличии', description: 'Просчитывает физику'},
-    {name: 'Материнская плата', code: 'I-16', category: 'Комплектующие', available: 'Выдано', description: 'Является платформой для комплектующих'},
-    {name: 'Видеокарта', code: 'I-17', category: 'Комплектующие', available: 'В наличии', description: 'Отрисовывает графику'},
-    {name: 'Клавиатура', code: 'E-35', category: 'Перифирия', available: 'Выдано', description: 'Просчитывает физику'},
-    {name: 'Мышка', code: 'E-36', category: 'Перифирия', available: 'В наличии', description: 'Просчитывает физику'}
+    {name: 'Процессор', code: 'I-15', category: 'Комплектующие', available: true, description: 'Просчитывает физику'},
+    {name: 'Материнская плата', code: 'I-16', category: 'Комплектующие', available: false, description: 'Является платформой для комплектующих'},
+    {name: 'Видеокарта', code: 'I-17', category: 'Комплектующие', available: true, description: 'Отрисовывает графику'},
+    {name: 'Клавиатура', code: 'E-35', category: 'Перифирия', available: false, description: 'Просчитывает физику'},
+    {name: 'Мышка', code: 'E-36', category: 'Перифирия', available: true, description: 'Просчитывает физику'}
 ]
 
 function Render() {
     listCatalog.innerHTML = ''
     const filtered = items.filter((el) => {
-        return el.category === category.value || category.value === ''
+        return el.category === category.value || category.value === '' && el.available === inStock.checked
     })
     
     if (filtered.length === 0) {
@@ -26,6 +27,7 @@ function Render() {
         li.append(`${el.name} ${el.code} ${el.category} ${el.available}`)
         listCatalog.append(li)
     })
+    
 }
 
 category.addEventListener('change', () => {
@@ -35,6 +37,11 @@ category.addEventListener('change', () => {
 inStock.addEventListener('change', () => {
     Render()
 })
+
+showName.addEventListener('click', () => {
+    Render()
+})
+
 
 
 Render()
