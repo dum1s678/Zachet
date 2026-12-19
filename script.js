@@ -2,6 +2,7 @@ const listCatalog = document.getElementById('listCatalog')
 const category = document.getElementById('category')
 const inStock = document.getElementById('inStock')
 const showName = document.getElementById('showName')
+const listNames = document.getElementById('listNames')
 
 const items = [
     {name: 'Процессор', code: 'I-15', category: 'Комплектующие', available: true, description: 'Просчитывает физику'},
@@ -13,8 +14,9 @@ const items = [
 
 function Render() {
     listCatalog.innerHTML = ''
+    listNames.innerHTML = ''
     const filtered = items.filter((el) => {
-        return el.category === category.value || category.value === '' && el.available === inStock.checked
+        return el.category === category.value || category.value === '' || el.available === inStock.checked
     })
     
     if (filtered.length === 0) {
@@ -27,7 +29,11 @@ function Render() {
         li.append(`${el.name} ${el.code} ${el.category} ${el.available}`)
         listCatalog.append(li)
     })
-    
+    const names = filtered.map((el) => {
+        return el.name
+    })
+    listNames.append(`${names}, `)
+
 }
 
 category.addEventListener('change', () => {
@@ -41,7 +47,5 @@ inStock.addEventListener('change', () => {
 showName.addEventListener('click', () => {
     Render()
 })
-
-
 
 Render()
